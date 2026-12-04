@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load static %}
+
+{% block title %}Géographie — RIM RESSOURCES{% endblock %}
+{% block meta_description %}Principales zones minières et agricoles de Mauritanie, régions et ressources associées.{% endblock %}
+
+{% block content %}
+<section class="flex-1 py-12">
+  <section class="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6">
+    <header class="flex flex-col gap-2">
+      <span class="font-label text-label-sm uppercase text-outline">Territoires de Mauritanie</span>
+      <h1 class="font-display text-display-md-mobile text-on-surface md:text-display-md">Zones</h1>
+      <p class="max-w-3xl font-body text-body-lg text-on-surface-variant">
+        Découvrez les principales zones minières et agricoles et les ressources qui leur sont associées. Les informations géographiques sont documentées dans les <a href="{% url 'apropos' %}#sources" class="text-primary underline">sources</a>.
+      </p>
+    </header>
+
+    <div class="grid items-stretch gap-6 md:grid-cols-2">
+      {% for zone in zones %}
+      <article class="flex h-full flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container-lowest p-6 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-lg text-on-surface">{{ zone.name }}</h2>
+          <span class="rounded-full bg-surface-container px-3 py-1 font-label text-label-md text-on-surface">{{ zone.kind }}</span>
+        </div>
+        {% if zone.image %}
+        <div class="aspect-video overflow-hidden rounded-md border border-outline-variant bg-surface">
+          <img src="{% static zone.image %}" alt="{{ zone.image_alt }}" loading="lazy" class="h-full w-full object-cover">
+        </div>
+        {% else %}
+        <div class="flex aspect-video flex-col items-center justify-center gap-2 rounded-md border border-dashed border-outline-variant bg-surface p-4 text-center text-outline">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_a_photo</span>
+          <span class="font-label text-label-md">Emplacement photo · {{ zone.name }}</span>
+        </div>
+        {% endif %}
+        <div class="flex flex-col gap-1">
+          <p class="font-body text-body-md text-on-surface"><strong>Informations géographiques :</strong> {{ zone.geo }}</p>
+          {% if zone.note %}<p class="font-body text-body-md text-on-surface-variant">{{ zone.note }}</p>{% endif %}
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-label text-label-sm uppercase text-outline">Ressources associées</h3>
+          <ul class="flex flex-wrap gap-2">
+            {% for res in zone.ressources_resolues %}
+            <li><a href="{% url 'detail_ressource' res.slug %}" class="rounded-md border border-outline-variant px-3 py-1 font-body text-body-sm text-on-surface transition-colors hover:border-primary">{{ res.name }}</a></li>
+            {% empty %}<li class="font-body text-body-sm text-outline">Aucune fiche associée.</li>{% endfor %}
+          </ul>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <section class="mt-4 flex flex-col gap-6">
+      <div>
+        <h2 class="font-headline text-headline-md text-on-surface">Régions de Mauritanie</h2>
+        <p class="mt-2 font-body text-body-md text-on-surface-variant">15 wilayas. Informations générales ; voir les sources officielles.</p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {% for region in regions %}
+        <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-5">
+          <h3 class="font-title text-title-md text-on-surface">{{ region.name }}</h3>
+          <p class="font-body text-body-sm text-outline">{{ region.type }}</p>
+          <p class="mt-2 font-body text-body-md text-on-surface-variant">{{ region.note }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </section>
+</section>
+{% endblock %}

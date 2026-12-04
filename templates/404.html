@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Page introuvable — RIM RESSOURCES{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-2xl px-4 py-24 text-center">
+  <p class="text-6xl font-bold text-rim-navy/20">404</p>
+  <h1 class="mt-4 text-3xl font-bold text-rim-navy">Page introuvable</h1>
+  <p class="mt-3 text-rim-navy/80">La page ou la ressource demandée n'existe pas ou a été déplacée.</p>
+  <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+    <a href="{% url 'accueil' %}" class="btn-primary">Retour à l'accueil</a>
+    <a href="{% url 'recherche' %}" class="btn-secondary">Rechercher une ressource</a>
+  </div>
+</section>
+{% endblock %}

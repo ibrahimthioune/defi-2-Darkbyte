@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Recherche — RIM RESSOURCES{% endblock %}
+{% block meta_description %}Recherche et filtres par secteur sur les ressources minières et agricoles de Mauritanie.{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+  <header class="mb-8 max-w-3xl">
+    <h1 class="text-3xl font-bold text-rim-navy sm:text-4xl">Recherche</h1>
+    <p class="mt-3 text-rim-navy/80">Trouvez une ressource par son nom et filtrez par secteur.</p>
+  </header>
+
+  {# Formulaire GET (fonctionne sans JS) + filtrage côté client (JS) #}
+  <form method="get" action="{% url 'recherche' %}" class="mb-8 grid gap-3 sm:grid-cols-[1fr_auto_auto]" data-search-form novalidate>
+    <div>
+      <label for="recherche-q" class="sr-only">Rechercher par nom de ressource</label>
+      <input id="recherche-q" name="q" type="search" value="{{ query }}" placeholder="Nom de ressource…"
+             class="w-full rounded-xl border border-rim-muted bg-rim-surface px-4 py-3 text-sm" autocomplete="off" data-search-input>
+    </div>
+    <div>
+      <label for="recherche-sector" class="sr-only">Filtrer par secteur</label>
+      <select id="recherche-sector" name="sector" class="w-full rounded-xl border border-rim-muted bg-rim-surface px-4 py-3 text-sm" data-sector-filter>
+        <option value="" {% if not sector %}selected{% endif %}>Tous les secteurs</option>
+        {% for s in secteurs %}
+        <option value="{{ s.id }}" {% if sector == s.id %}selected{% endif %}>{{ s.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn-primary">Rechercher</button>
+  </form>
+
+  <div data-filter-root data-server-results>
+    <p class="mb-4 text-sm text-rim-navy/70" aria-live="polite" data-filter-count></p>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-filter-list>
+      {% for ressource in results %}
+        {% include 'partials/_ressource_card.html' with ressource=ressource %}
+      {% endfor %}
+    </div>
+    <p class="hidden rounded-xl border border-dashed border-rim-muted p-8 text-center text-rim-navy/70" data-filter-empty>
+      Aucune ressource ne correspond.
+    </p>
+    {# État vide rendu serveur si aucun résultat serveur #}
+    {% if not results %}
+    <p class="rounded-xl border border-dashed border-rim-muted p-8 text-center text-rim-navy/70" data-server-empty>
+      Aucune ressource ne correspond à « {{ query }} »{% if sector %} dans ce secteur{% endif %}.
+    </p>
+    {% endif %}
+  </div>
+
+  <p class="mt-6 text-xs text-rim-navy/60">{{ total }} ressources référencées au total.</p>
+</section>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/filtres.js' %}" defer></script>{% endblock %}

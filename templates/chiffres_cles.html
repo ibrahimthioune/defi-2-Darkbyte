@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Chiffres clés — RIM RESSOURCES{% endblock %}
+{% block meta_description %}Statistiques vérifiées sur la production minière, la production agricole, les exportations et l'importance économique de la Mauritanie. Source et année pour chaque chiffre.{% endblock %}
+
+{% block content %}
+<section class="flex-1 py-12">
+  <section class="mx-auto flex max-w-7xl flex-col gap-12 px-4 sm:px-6">
+    <header class="flex max-w-3xl flex-col gap-3">
+      <span class="font-label text-label-sm uppercase text-outline">Données vérifiées</span>
+      <h1 class="font-display text-display-md-mobile text-on-surface md:text-display-md">Chiffres clés</h1>
+      <p class="font-body text-body-lg text-on-surface-variant">
+        Statistiques sur les ressources minières, l’agriculture et l’économie. Chaque chiffre indique sa source et son année de référence.
+      </p>
+    </header>
+
+    <section class="grid items-stretch gap-6 lg:grid-cols-2">
+      <article class="flex flex-col justify-between gap-6 rounded-xl bg-primary p-8 text-on-primary">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase text-primary-container">RIM RESSOURCES · DONNÉES SOURCÉES</span>
+          <h2 class="font-headline text-headline-md text-on-primary">Des chiffres vérifiables</h2>
+          <p class="font-body text-body-md text-primary-container">Consultez les indicateurs avec leur source documentaire et leur année, puis approfondissez chaque secteur.</p>
+        </div>
+        <a href="{% url 'apropos' %}#sources" class="self-start rounded-md bg-secondary px-5 py-2.5 font-label text-label-lg text-on-secondary transition-opacity hover:opacity-90">Consulter les sources →</a>
+      </article>
+      <article class="flex flex-col justify-between gap-6 rounded-xl border border-outline-variant bg-surface-container-lowest p-8 shadow-sm">
+        <div>
+          <p class="font-body text-body-sm text-outline">Indicateurs disponibles</p>
+          <p class="mt-2 font-display text-display-md-mobile text-on-surface md:text-display-md">{{ nb_chiffres }}</p>
+          <p class="mt-2 font-body text-body-md text-on-surface-variant">Répartis entre les secteurs minier, agricole et économique.</p>
+        </div>
+        <p class="font-body text-body-sm text-outline">Les périmètres et méthodes peuvent différer d’une source à l’autre ; consultez la référence de chaque indicateur.</p>
+      </article>
+    </section>
+
+    {% for groupe in groupes %}
+    <section class="flex flex-col gap-6" aria-labelledby="groupe-{{ groupe.0 }}">
+      <h2 id="groupe-{{ groupe.0 }}" class="font-headline text-headline-md text-on-surface">{{ groupe.1 }}</h2>
+      <div class="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {% for chiffre in groupe.2 %}
+          {% include 'partials/_chiffre_card.html' with chiffre=chiffre %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <p class="font-body text-body-sm text-outline">Méthode et limites : voir <a href="{% url 'apropos' %}#limites" class="text-primary underline">À propos</a>.</p>
+  </section>
+</section>
+{% endblock %}

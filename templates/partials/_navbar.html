@@ -1,0 +1,46 @@
+{% load static %}
+<header class="sticky top-0 z-40 border-b border-outline-variant bg-surface-container-lowest/95 backdrop-blur">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6" aria-label="Navigation principale">
+    <a href="{% url 'accueil' %}" class="flex shrink-0 items-center gap-3" aria-label="{{ site.name }} — accueil">
+      <img src="{% static 'images/logo-rim-ressources.png' %}" alt=""
+           class="h-10 w-16 object-contain sm:h-12 sm:w-20">
+    </a>
+
+    <ul class="hidden shrink-0 items-center gap-5 xl:flex" id="nav-list">
+      <li><a href="{% url 'accueil' %}" class="{% if request.resolver_match.url_name == 'accueil' %}font-semibold text-primary{% else %}text-on-surface-variant hover:text-primary{% endif %} whitespace-nowrap font-label text-label-lg transition-colors duration-state-change">Accueil</a></li>
+      <li><a href="{% url 'mines' %}" class="{% if request.resolver_match.url_name == 'mines' %}font-semibold text-primary{% else %}text-on-surface-variant hover:text-primary{% endif %} whitespace-nowrap font-label text-label-lg transition-colors duration-state-change">Mines</a></li>
+      <li><a href="{% url 'agriculture' %}" class="{% if request.resolver_match.url_name == 'agriculture' %}font-semibold text-primary{% else %}text-on-surface-variant hover:text-primary{% endif %} whitespace-nowrap font-label text-label-lg transition-colors duration-state-change">Agriculture</a></li>
+      <li><a href="{% url 'geographie' %}" class="{% if request.resolver_match.url_name == 'geographie' %}font-semibold text-primary{% else %}text-on-surface-variant hover:text-primary{% endif %} whitespace-nowrap font-label text-label-lg transition-colors duration-state-change">Géographie</a></li>
+      <li><a href="{% url 'chiffres_cles' %}" class="{% if request.resolver_match.url_name == 'chiffres_cles' %}font-semibold text-primary{% else %}text-on-surface-variant hover:text-primary{% endif %} whitespace-nowrap font-label text-label-lg transition-colors duration-state-change">Chiffres clés</a></li>
+    </ul>
+
+    <form action="{% url 'recherche' %}" method="get" role="search" class="hidden shrink-0 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest py-1 pl-4 pr-1 md:flex" data-search-form>
+      <label for="nav-q" class="sr-only">Rechercher une ressource</label>
+      <input id="nav-q" name="q" type="search" placeholder="Rechercher une ressource…"
+             class="w-36 border-0 bg-transparent p-0 font-body text-body-sm text-on-surface placeholder:text-outline focus:w-48 focus:ring-0 transition-all"
+             data-search-input autocomplete="off">
+      <button type="submit" class="shrink-0 rounded-full bg-primary px-3.5 py-1.5 font-label text-label-md text-on-primary transition-colors hover:bg-primary-hover">OK</button>
+    </form>
+
+    <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container xl:hidden" aria-label="Ouvrir le menu">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-outline-variant bg-surface-container-lowest px-4 py-4 xl:hidden">
+    <form action="{% url 'recherche' %}" method="get" role="search" class="mb-4">
+      <label for="m-nav-q" class="sr-only">Rechercher une ressource</label>
+      <input id="m-nav-q" name="q" type="search" placeholder="Rechercher une ressource…"
+             class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline" autocomplete="off">
+    </form>
+    <ul class="flex flex-col gap-3">
+      <li><a href="{% url 'accueil' %}" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Accueil</a></li>
+      <li><a href="{% url 'mines' %}" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Mines et minéraux</a></li>
+      <li><a href="{% url 'agriculture' %}" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Agriculture, élevage &amp; pêche</a></li>
+      <li><a href="{% url 'geographie' %}" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Géographie &amp; zones</a></li>
+      <li><a href="{% url 'chiffres_cles' %}" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Chiffres clés</a></li>
+      <li><a href="{% url 'apropos' %}" class="font-label text-label-lg text-on-surface-variant hover:text-primary">À propos</a></li>
+    </ul>
+  </div>
+</header>

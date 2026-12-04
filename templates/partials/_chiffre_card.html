@@ -1,0 +1,14 @@
+{# Statistique vérifiée. Paramètre : chiffre #}
+<article class="flex h-full flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest p-6 shadow-sm">
+  <p class="font-body text-body-md text-on-surface-variant">{{ chiffre.label }}</p>
+  <p class="flex items-baseline gap-2">
+    <span class="font-display text-display-md-mobile text-on-surface md:text-display-md">{{ chiffre.value }}</span>
+    <span class="font-body text-body-md text-outline">{{ chiffre.unit }}</span>
+  </p>
+  <p class="mt-auto pt-2 font-body text-body-sm text-outline">
+    Source :
+    <a href="{{ chiffre.source_url }}" class="underline" rel="noopener" target="_blank">{{ chiffre.source }}</a>
+    · Année de référence : {{ chiffre.year }}
+  </p>
+  {% if chiffre.note %}<p class="font-body text-body-sm text-on-surface-variant">{{ chiffre.note }}</p>{% endif %}
+</article>

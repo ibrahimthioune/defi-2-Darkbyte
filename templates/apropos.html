@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}À propos — RIM RESSOURCES{% endblock %}
+{% block meta_description %}RIM RESSOURCES : projet, mission, objectifs, sources documentaires et limites des informations présentées.{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+  <header class="mb-10">
+    <p class="text-sm font-semibold uppercase tracking-wide text-rim-navy/60">À propos</p>
+    <h1 class="mt-2 text-3xl font-bold text-rim-navy sm:text-4xl">RIM RESSOURCES</h1>
+    <p class="mt-3 text-lg text-rim-navy/80">{{ site.slogan }}</p>
+  </header>
+
+  {# Le projet #}
+  <section class="mb-10" aria-labelledby="projet-title">
+    <h2 id="projet-title" class="text-2xl font-bold text-rim-navy">Le projet</h2>
+    <p class="mt-3 text-rim-navy/85">
+      RIM RESSOURCES est une plateforme web éditoriale qui présente les ressources minières,
+      agricoles et naturelles de la Mauritanie, leur localisation et leur importance, à travers des
+      fiches informatives, des visuels et des données documentées. Réalisée dans le cadre du défi
+      Brandak de la Nuit de l'Info, elle valorise les richesses du pays sans inventer de données.
+    </p>
+    <p class="mt-3 text-rim-navy/85"><strong>Architecture :</strong> Django (backend) + templates Django + HTML5 + Tailwind CSS + JavaScript vanilla. Aucune base de données métier ; contenu structuré en données Python.</p>
+  </section>
+
+  {# Mission #}
+  <section class="mb-10" aria-labelledby="mission-title">
+    <h2 id="mission-title" class="text-2xl font-bold text-rim-navy">Mission</h2>
+    <p class="mt-3 text-rim-navy/85">{{ apropos.mission }}</p>
+  </section>
+
+  {# Objectifs #}
+  <section class="mb-10" aria-labelledby="objectifs-title">
+    <h2 id="objectifs-title" class="text-2xl font-bold text-rim-navy">Objectifs</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-rim-navy/85">
+      {% for objectif in apropos.objectifs %}<li>{{ objectif }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  {# Sources documentaires #}
+  <section class="mb-10" id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title" class="text-2xl font-bold text-rim-navy">Sources documentaires</h2>
+    <p class="mt-3 text-sm text-rim-navy/70">Sources prioritaires. Chaque ressource et chaque statistique porte ses propres références.</p>
+    <ul class="mt-4 space-y-3">
+      {% for source in sources %}
+      <li class="card p-4">
+        <a href="{{ source.url }}" class="font-semibold text-rim-navy hover:underline" rel="noopener" target="_blank">{{ source.label }}</a>
+        {% if source.note %}<p class="mt-1 text-sm text-rim-navy/75">{{ source.note }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {# Limites #}
+  <section class="mb-10" id="limites" aria-labelledby="limites-title">
+    <h2 id="limites-title" class="text-2xl font-bold text-rim-navy">Limites des informations présentées</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-rim-navy/85">
+      {% for limite in apropos.limites %}<li>{{ limite }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  {# Intégration du défi Brandak #}
+  <section class="card overflow-hidden" aria-labelledby="brandak-title">
+    <div class="p-6 sm:p-8">
+        <p class="text-xs font-semibold uppercase tracking-wide text-rim-navy/60">Défi design · Brandak</p>
+        <h2 id="brandak-title" class="mt-2 text-xl font-bold text-rim-navy">Une identité de marque au service de l’information</h2>
+        <p class="mt-3 text-sm leading-relaxed text-rim-navy/85">
+          Le bouton « Continuer » de l’écran d’entrée reprend un design du pack Brandak. Les pages
+          de ressources adoptent la nouvelle interface Stitch, dans une palette navy, papier et accents.
+          Certaines fiches affichent les photographies associées aux ressources.
+        </p>
+        <p class="mt-3 text-sm text-rim-navy/75">
+          Les visuels illustrent les fiches ; les informations et chiffres restent documentés par leurs sources.
+        </p>
+        <a href="https://www.brandak.app/fr/p/chl4UMzBx3zw?sample=n2i" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex font-semibold text-rim-navy hover:underline">
+          Ouvrir le pack Brandak →
+        </a>
+    </div>
+  </section>
+</section>
+{% endblock %}

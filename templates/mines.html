@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ressources minières — RIM RESSOURCES{% endblock %}
+{% block meta_description %}Principales ressources minières documentées de Mauritanie : fer, or, cuivre et gypse. Fiches sourcées.{% endblock %}
+
+{% block content %}
+<section class="flex-1 py-12">
+  <section class="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6">
+    <header class="flex max-w-3xl flex-col gap-3">
+      <span class="font-label text-label-sm uppercase text-outline">Secteur minier</span>
+      <h1 class="font-display text-display-md-mobile text-on-surface md:text-display-md">Ressources minières</h1>
+      <p class="font-body text-body-lg text-on-surface-variant">
+        Explorez les minerais exploités, identifiés ou en développement en Mauritanie. Chaque fiche présente ses informations, sa localisation et ses sources.
+      </p>
+    </header>
+    {% include 'partials/_ressource_grid.html' with ressources=ressources id_prefix="mines" %}
+  </section>
+</section>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/filtres.js' %}" defer></script>{% endblock %}

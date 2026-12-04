@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}RIM RESSOURCES — Découvrez la Mauritanie{% endblock %}
+{% block meta_description %}Découvrez les ressources de la Mauritanie, ses territoires, ses mines, son agriculture et les sources documentaires.{% endblock %}
+{% block og_title %}RIM RESSOURCES — Découvrez la Mauritanie{% endblock %}
+{% block og_description %}Un voyage au cœur des ressources et des territoires mauritaniens.{% endblock %}
+{% block twitter_title %}RIM RESSOURCES — Découvrez la Mauritanie{% endblock %}
+{% block twitter_description %}Un voyage au cœur des ressources et des territoires mauritaniens.{% endblock %}
+{% block site_nav %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block content %}
+<section class="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-rim-navy px-4 py-16 text-center sm:px-6">
+  <div
+    class="absolute inset-0 -z-20 bg-cover bg-center"
+    role="img"
+    aria-label="Pirogues de pêche sur une plage au coucher du soleil."
+    style="background-image: url('{% static 'images/plage-pirogues.jpg' %}');">
+  </div>
+  <div class="absolute inset-0 -z-10 bg-rim-navy/60" aria-hidden="true"></div>
+
+  <div class="mx-auto max-w-4xl text-rim-paper">
+    <p class="text-sm font-semibold uppercase tracking-[0.25em] text-rim-paper/80">RIM · Mauritanie</p>
+    <h1 class="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
+      Au cœur des ressources de la Mauritanie
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-rim-paper/90 sm:text-xl">
+      Du train minier qui traverse le Sahara aux cultures de la vallée du Sénégal,
+      partez à la découverte des richesses, des territoires et des savoir-faire du pays.
+    </p>
+    <a
+      href="{% url 'accueil' %}"
+      class="mx-auto mt-10 block aspect-[21/4] w-full max-w-md rounded-3xl bg-center bg-no-repeat transition-transform hover:scale-[1.02]"
+      style="background-image: url('{% static 'brandak/images/continuer-brandak-crop.png' %}'); background-size: 100% 100%;"
+      aria-label="Continuer vers RIM RESSOURCES">
+      <span class="sr-only">Continuer vers le site</span>
+    </a>
+    <p class="mt-5 text-sm text-rim-paper/80">Fiches documentées · Localisation · Chiffres sourcés</p>
+  </div>
+</section>
+{% endblock %}

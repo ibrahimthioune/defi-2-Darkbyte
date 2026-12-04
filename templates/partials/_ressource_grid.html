@@ -1,0 +1,22 @@
+{# Grille de cartes + recherche/filtre côté client. Paramètres : ressources, id_prefix #}
+<div data-filter-root>
+  <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="relative w-full sm:max-w-sm">
+      <label for="{{ id_prefix }}-q" class="sr-only">Rechercher par nom</label>
+      <input id="{{ id_prefix }}-q" type="search" placeholder="Filtrer par nom…" autocomplete="off"
+             class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary"
+             data-filter-search>
+    </div>
+    <p class="font-body text-body-sm text-outline" aria-live="polite" data-filter-count></p>
+  </div>
+
+  <div class="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3" data-filter-list>
+    {% for ressource in ressources %}
+      {% include 'partials/_ressource_card.html' with ressource=ressource %}
+    {% endfor %}
+  </div>
+
+  <p class="hidden rounded-lg border border-dashed border-outline-variant p-8 text-center font-body text-body-md text-outline" data-filter-empty>
+    Aucune ressource ne correspond à votre recherche.
+  </p>
+</div>

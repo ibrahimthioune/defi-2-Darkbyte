@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+
+# Node / Tailwind
+node_modules/
+npm-debug.log*
+# output.css est un artefact généré, mais versionné pour déploiement sans Node.
+# Si vous préférez le rebâtir, décommentez :
+# static/css/output.css
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,29 @@
+{% load static rim_extras %}
+<article class="group flex h-full flex-col justify-between gap-4 rounded-lg border border-outline-variant bg-surface-container-lowest p-5 shadow-sm transition-colors duration-state-change hover:border-primary"
+   data-ressource-card
+   data-name="{{ ressource.name|lower }}"
+   data-sector="{{ ressource.sector }}"
+   data-keywords="{{ ressource.name|lower }} {{ ressource.summary|lower }} {% for k in ressource.keywords %}{{ k }} {% endfor %}">
+  <div class="flex items-center justify-between gap-2">
+    <span class="rounded-full bg-surface-container px-3 py-1 font-label text-label-md text-on-surface">{{ ressource.sector|sector_label }}</span>
+    {% if ressource.location.region %}<span class="text-right font-body text-body-sm text-outline">{{ ressource.location.region }}</span>{% endif %}
+  </div>
+  <div class="aspect-video w-full overflow-hidden rounded-md border border-outline-variant bg-surface">
+    {% if ressource.image %}
+      <img src="{% static ressource.image %}" alt="{{ ressource.image_alt|default:ressource.name }}" loading="lazy" class="h-full w-full object-cover">
+    {% else %}
+      <div class="flex h-full flex-col items-center justify-center gap-2 p-4 text-center text-outline">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">image</span>
+        <span class="font-label text-label-md">Image non disponible</span>
+      </div>
+    {% endif %}
+  </div>
+  <div class="flex flex-1 flex-col gap-2">
+    <h3 class="font-title text-title-lg text-on-surface group-hover:text-primary">{{ ressource.name }}</h3>
+    <p class="flex-1 font-body text-body-md text-on-surface-variant">{{ ressource.summary }}</p>
+    {% if ressource.etat_exploitation %}<p class="font-body text-body-sm text-outline">État : {{ ressource.etat_exploitation }}</p>{% endif %}
+  </div>
+  <footer>
+    <a href="{% url 'detail_ressource' ressource.slug %}" class="font-label text-label-lg text-primary hover:underline">Voir la fiche →</a>
+  </footer>
+</article>

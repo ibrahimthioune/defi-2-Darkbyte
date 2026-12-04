@@ -1,0 +1,17 @@
+{
+  "name": "rim-ressources",
+  "version": "1.0.0",
+  "description": "RIM RESSOURCES — Découvrez les richesses de la Mauritanie. Frontend Tailwind CSS + JavaScript vanilla sur Django.",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ./static/css/input.css -o ./static/css/output.css --minify",
+    "build:dev": "tailwindcss -i ./static/css/input.css -o ./static/css/output.css",
+    "watch": "tailwindcss -i ./static/css/input.css -o ./static/css/output.css --watch",
+    "collectstatic": "python manage.py collectstatic --noinput"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17"
+  }
+}

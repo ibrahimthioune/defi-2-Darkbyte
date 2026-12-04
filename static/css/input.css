@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base accessible and shared RIM / Stitch visual theme. */
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { @apply bg-rim-paper text-rim-navy antialiased; }
+  img { @apply max-w-full h-auto; }
+  :focus-visible { @apply outline-none ring-2 ring-rim-gold ring-offset-2 ring-offset-rim-paper; }
+  .skip-link { @apply sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded focus:bg-rim-navy focus:px-4 focus:py-2 focus:text-white; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition-colors duration-150; }
+  .btn-primary { @apply btn bg-rim-navy text-rim-paper hover:bg-rim-navy-dark; }
+  .btn-secondary { @apply btn border-2 border-rim-navy text-rim-navy hover:bg-rim-navy hover:text-rim-paper; }
+  .card { @apply rounded-2xl border border-rim-muted bg-rim-surface shadow-sm; }
+  .prose-rim p { @apply mb-4 leading-relaxed; }
+}

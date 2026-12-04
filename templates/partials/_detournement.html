@@ -1,0 +1,57 @@
+{# Présentation textuelle interactive du fer, avec la palette Brandak. #}
+<section id="detournement" class="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-labelledby="detournement-title">
+  <p class="text-sm font-semibold uppercase tracking-wide text-rim-navy/60">Détournement Brandak</p>
+  <h2 id="detournement-title" class="mt-2 text-3xl font-bold text-rim-navy">Une fiche du fer inspirée de l’identité Brandak</h2>
+  <p class="mt-3 max-w-2xl text-rim-navy/80">
+    Une composition éditoriale reprend la palette navy et or du pack pour présenter une ressource
+    mauritanienne. Les données, onglets et liens font de cette fiche un outil de découverte; aucune
+    image n’est affichée.
+  </p>
+
+  <div class="mt-8 grid gap-8 lg:grid-cols-[1.05fr_1fr]" data-tabs>
+    <div class="flex min-h-72 flex-col justify-between rounded-3xl border border-rim-muted bg-rim-navy p-8 text-rim-paper">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-rim-paper/70">Ressource minière · Mauritanie</p>
+      <div>
+        <p class="text-6xl font-bold tracking-tight sm:text-7xl">Fer<span class="text-rim-gold">.</span></p>
+        <div class="mt-5 h-1 w-16 rounded-full bg-rim-gold" aria-hidden="true"></div>
+        <p class="mt-5 text-sm text-rim-paper/80">{{ detournement.location.region }} · {{ detournement.location.zone }}</p>
+      </div>
+      <p class="text-xs uppercase tracking-wide text-rim-paper/60">Fiche documentée · {{ detournement.sources|length }} sources</p>
+    </div>
+
+    <div class="card p-6">
+      <div class="flex items-center justify-between gap-2">
+        <span class="rounded-full bg-rim-gold/30 px-3 py-1 text-xs font-semibold text-rim-navy">Mines</span>
+        <span class="text-xs text-rim-navy/60">{{ detournement.location.region }}</span>
+      </div>
+      <h3 class="mt-3 text-2xl font-bold text-rim-navy">{{ detournement.name }}</h3>
+      <p class="mt-2 text-sm text-rim-navy/75">{{ detournement.summary }}</p>
+
+      {# Onglets interactifs vanilla JS #}
+      <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Sections de la fiche">
+        <button id="tab-caract" type="button" role="tab" aria-selected="true" tabindex="0" class="btn-secondary text-sm" data-tab="caract" aria-controls="p-caract">Caractéristiques</button>
+        <button id="tab-localisation" type="button" role="tab" aria-selected="false" tabindex="-1" class="btn-secondary text-sm" data-tab="localisation" aria-controls="p-localisation">Localisation</button>
+        <button id="tab-usages" type="button" role="tab" aria-selected="false" tabindex="-1" class="btn-secondary text-sm" data-tab="usages" aria-controls="p-usages">Utilisations</button>
+        <button id="tab-eco" type="button" role="tab" aria-selected="false" tabindex="-1" class="btn-secondary text-sm" data-tab="eco" aria-controls="p-eco">Importance économique</button>
+      </div>
+
+      <div class="mt-4 text-sm text-rim-navy/80">
+        <div id="p-caract" role="tabpanel" aria-labelledby="tab-caract" data-panel="caract">
+          <ul class="list-disc space-y-1 pl-5">{% for c in detournement.caracteristiques %}<li>{{ c }}</li>{% endfor %}</ul>
+        </div>
+        <div id="p-localisation" role="tabpanel" aria-labelledby="tab-localisation" data-panel="localisation" class="hidden">
+          <p><strong>{{ detournement.location.region }}</strong> · {{ detournement.location.zone }}</p>
+          <p class="mt-2">{{ detournement.location.details }}</p>
+        </div>
+        <div id="p-usages" role="tabpanel" aria-labelledby="tab-usages" data-panel="usages" class="hidden">
+          <ul class="list-disc space-y-1 pl-5">{% for u in detournement.uses %}<li>{{ u }}</li>{% endfor %}</ul>
+        </div>
+        <div id="p-eco" role="tabpanel" aria-labelledby="tab-eco" data-panel="eco" class="hidden">
+          <p>{{ detournement.economic_importance }}</p>
+        </div>
+      </div>
+
+      <a href="{% url 'detail_ressource' detournement.slug %}" class="btn-primary mt-6 w-full sm:w-auto">Voir la fiche complète</a>
+    </div>
+  </div>
+</section>

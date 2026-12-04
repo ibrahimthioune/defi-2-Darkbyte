@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}RIM RESSOURCES — {{ site.slogan }}{% endblock %}
+{% block meta_description %}{{ site.description }}{% endblock %}
+
+{% block content %}
+{# ---------- HERO ---------- #}
+<section class="relative overflow-hidden border-b border-rim-muted">
+  <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
+    <div>
+      <p class="inline-flex rounded-full bg-rim-navy/5 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-rim-navy">
+        Mauritanie · ressources & territoires
+      </p>
+      <h1 class="mt-5 text-4xl font-bold tracking-tight text-rim-navy sm:text-5xl lg:text-6xl">
+        Découvrez les richesses de la Mauritanie
+      </h1>
+      <p class="mt-5 max-w-xl text-lg text-rim-navy/80">
+        {{ site.description }}
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="{% url 'recherche' %}" class="btn-primary">Explorer les ressources</a>
+        <a href="{% url 'chiffres_cles' %}" class="btn-secondary">Voir les chiffres clés</a>
+      </div>
+      {# Barre de recherche hero (GET + rendu serveur + JS) #}
+      <form action="{% url 'recherche' %}" method="get" role="search" class="mt-8 max-w-md" data-search-form>
+        <label for="hero-q" class="sr-only">Rechercher une ressource</label>
+        <div class="flex gap-2">
+          <input id="hero-q" name="q" type="search" placeholder="Rechercher : fer, dattes, riz…"
+                 class="w-full rounded-xl border border-rim-muted bg-rim-surface px-4 py-3 text-sm" autocomplete="off" data-search-input>
+          <button type="submit" class="btn-primary px-5 py-3">Rechercher</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card relative overflow-hidden p-8 sm:p-10">
+      <div aria-hidden="true" class="absolute right-0 top-0 h-2 w-28 rounded-bl-full bg-rim-navy"></div>
+      <p class="text-sm font-semibold uppercase tracking-wide text-rim-navy/60">RIM · Mauritanie</p>
+      <p class="mt-6 text-5xl font-bold tracking-tight text-rim-navy sm:text-6xl">Ressources<span class="text-rim-navy">.</span></p>
+      <p class="mt-4 max-w-md text-rim-navy/75">Des fiches claires pour comprendre les ressources, les territoires et les activités qui façonnent le pays.</p>
+      <div class="mt-8 flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wide text-rim-navy">
+        <span class="rounded-full bg-rim-navy/5 px-3 py-2">Mines</span>
+        <span class="rounded-full bg-rim-navy/5 px-3 py-2">Agriculture</span>
+        <span class="rounded-full bg-rim-navy/5 px-3 py-2">Pêche</span>
+        <span class="rounded-full bg-rim-navy/5 px-3 py-2">Territoires</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- SECTEURS ---------- #}
+<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-labelledby="secteurs-title">
+  <p class="text-sm font-semibold uppercase tracking-wide text-rim-navy/60">Parcours de découverte</p>
+  <h2 id="secteurs-title" class="mt-2 text-2xl font-bold text-rim-navy sm:text-3xl">Explorez les ressources à votre rythme</h2>
+  <p class="mt-3 max-w-prose text-rim-navy/80">Trois étapes simples pour passer d’un secteur à une fiche documentée, puis à ses sources.</p>
+  <div class="mt-8 grid gap-6 md:grid-cols-3">
+    <a href="{% url 'recherche' %}" class="card group overflow-hidden transition-shadow hover:shadow-md">
+      <div aria-hidden="true" class="h-1.5 bg-rim-navy"></div>
+      <div class="p-6">
+        <p class="text-xs font-semibold uppercase tracking-wide text-rim-navy/60">01 · Choisir</p>
+        <h3 class="mt-2 text-lg font-bold text-rim-navy">Parcourir par secteur</h3>
+        <p class="mt-2 text-sm text-rim-navy/80">Mines ({{ nb_mines }} fiches), agriculture ({{ nb_agriculture }} fiches), élevage, pêche et autres secteurs.</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-rim-navy group-hover:underline">Trouver une ressource →</span>
+      </div>
+    </a>
+    <a href="{% url 'geographie' %}" class="card group overflow-hidden transition-shadow hover:shadow-md">
+      <div aria-hidden="true" class="h-1.5 bg-rim-navy"></div>
+      <div class="p-6">
+        <p class="text-xs font-semibold uppercase tracking-wide text-rim-navy/60">02 · Situer</p>
+        <h3 class="mt-2 text-lg font-bold text-rim-navy">Explorer les régions</h3>
+        <p class="mt-2 text-sm text-rim-navy/80">Relier les ressources à leurs zones et régions, du nord minier à la vallée du Sénégal.</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-rim-navy group-hover:underline">Voir la géographie →</span>
+      </div>
+    </a>
+    <a href="{% url 'chiffres_cles' %}" class="card group overflow-hidden transition-shadow hover:shadow-md">
+      <div aria-hidden="true" class="h-1.5 bg-rim-navy"></div>
+      <div class="p-6">
+        <p class="text-xs font-semibold uppercase tracking-wide text-rim-navy/60">03 · Vérifier</p>
+        <h3 class="mt-2 text-lg font-bold text-rim-navy">Lire les données et sources</h3>
+        <p class="mt-2 text-sm text-rim-navy/80">Consulter les chiffres clés avec leur source et leur année, puis approfondir chaque fiche.</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-rim-navy group-hover:underline">Voir les chiffres vérifiés →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+{# ---------- RESSOURCES MISES EN AVANT ---------- #}
+<section class="border-y border-rim-muted bg-rim-surface" aria-labelledby="featured-title">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="featured-title" class="text-2xl font-bold text-rim-navy sm:text-3xl">Ressources mises en avant</h2>
+      <a href="{% url 'recherche' %}" class="text-sm font-semibold text-rim-navy hover:underline">Tout voir →</a>
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for ressource in featured %}
+        {% include 'partials/_ressource_card.html' with ressource=ressource %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ---------- CHIFFRES CLÉS VÉRIFIÉS ---------- #}
+<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-labelledby="chiffres-title">
+  <h2 id="chiffres-title" class="text-2xl font-bold text-rim-navy sm:text-3xl">Quelques chiffres clés vérifiés</h2>
+  <p class="mt-3 text-sm text-rim-navy/70">Chaque statistique indique sa source et son année de référence. Aucun chiffre inventé.</p>
+  <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for chiffre in chiffres %}
+      {% include 'partials/_chiffre_card.html' with chiffre=chiffre %}
+    {% endfor %}
+  </div>
+  <div class="mt-6"><a href="{% url 'chiffres_cles' %}" class="btn-secondary">Tous les chiffres clés →</a></div>
+</section>
+
+{# ---------- DÉCOUVRIR LA MAURITANIE ---------- #}
+<section class="border-y border-rim-muted bg-rim-surface" aria-labelledby="mauritania-title">
+  <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wide text-rim-navy/60">Découvrir la Mauritanie</p>
+      <h2 id="mauritania-title" class="mt-2 text-2xl font-bold text-rim-navy sm:text-3xl">Un pays aux richesses minières et agricoles</h2>
+      <p class="mt-4 text-rim-navy/80">
+        De la vallée du Sénégal aux oasis du Sahel, en passant par le désert du nord et la côte atlantique,
+        la Mauritanie combine un secteur minier puissant et une agriculture adaptée au climat. Explorez les
+        régions et les zones associées à chaque ressource.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="{% url 'geographie' %}" class="btn-primary">Carte & zones</a>
+        <a href="{% url 'apropos' %}" class="btn-secondary">Sources & méthode</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- DÉTOURNEMENT BRANDAK ---------- #}
+{% include 'partials/_detournement.html' %}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/detournement.js' %}" defer></script>{% endblock %}

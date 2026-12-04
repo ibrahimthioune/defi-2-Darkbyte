@@ -1,0 +1,50 @@
+<footer class="mt-16 bg-primary pt-12 pb-8 text-on-primary">
+  <div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:px-6">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <div class="flex items-center gap-3">
+        <span aria-hidden="true" class="flex h-9 w-9 items-center justify-center rounded-md bg-surface-container-lowest font-display text-title-md text-primary">RR</span>
+        <span class="font-title text-title-md">RIM RESSOURCES</span>
+      </div>
+      <p class="mt-3 font-body text-body-sm text-primary-container">{{ site.slogan }}</p>
+      <p class="mt-2 font-body text-body-sm text-primary-container">Ressources documentées de la Mauritanie.</p>
+    </div>
+
+    <div>
+      <h2 class="font-label text-label-sm uppercase text-primary-container">Explorer</h2>
+      <ul class="mt-3 space-y-2 font-body text-body-sm">
+        <li><a href="{% url 'mines' %}" class="hover:underline">Ressources minières</a></li>
+        <li><a href="{% url 'agriculture' %}" class="hover:underline">Agriculture, élevage &amp; pêche</a></li>
+        <li><a href="{% url 'geographie' %}" class="hover:underline">Géographie &amp; zones</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-label text-label-sm uppercase text-primary-container">Informations</h2>
+      <ul class="mt-3 space-y-2 font-body text-body-sm">
+        <li><a href="{% url 'chiffres_cles' %}" class="hover:underline">Chiffres clés</a></li>
+        <li><a href="{% url 'apropos' %}" class="hover:underline">À propos</a></li>
+        <li><a href="{% url 'apropos' %}#sources" class="hover:underline">Sources documentaires</a></li>
+        <li><a href="{% url 'apropos' %}#limites" class="hover:underline">Limites des informations</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-label text-label-sm uppercase text-primary-container">Sources prioritaires</h2>
+      <ul class="mt-3 space-y-2 font-body text-body-sm">
+        <li><a href="https://www.snim.com/" class="hover:underline" rel="noopener" target="_blank">SNIM</a></li>
+        <li><a href="https://www.fao.org/mauritania/" class="hover:underline" rel="noopener" target="_blank">FAO Mauritanie</a></li>
+        <li><a href="https://www.ons.mr/" class="hover:underline" rel="noopener" target="_blank">ONS</a></li>
+        <li><a href="https://www.worldbank.org/en/country/mauritania" class="hover:underline" rel="noopener" target="_blank">Banque mondiale</a></li>
+        <li><a href="https://www.eiti.org/" class="hover:underline" rel="noopener" target="_blank">ITIE</a></li>
+      </ul>
+    </div>
+    </div>
+  </div>
+  <div class="mt-10 border-t border-primary-hover">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 font-body text-body-sm text-primary-container sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>© RIM RESSOURCES — informations sourcées ; voir <a href="{% url 'apropos' %}" class="underline">limites</a>.</p>
+      <p>Identité graphique : pack Brandak · Construit avec Django + Tailwind CSS + JavaScript vanilla.</p>
+    </div>
+  </div>
+</footer>
